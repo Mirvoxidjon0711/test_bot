@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dunyoning ishlari — Onlayn Test</title>
+
+  <!-- Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Telegram mavzusi (Light/Dark) o'zgaruvchilari va zaxira (fallback) ranglar */
+    :root {
+      --bg-color: var(--tg-theme-bg-color, #f4f6f9);
+      --secondary-bg: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text-color: var(--tg-theme-text-color, #111827);
+      --hint-color: var(--tg-theme-hint-color, #6b7280);
+      --btn-color: var(--tg-theme-button-color, #2563eb);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border-color: rgba(107, 114, 128, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Anti-cheat: matnni belgilash va nusxalashni bloklash */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Faqat ism kiritish maydonida matn yozishga ruxsat */
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    .tg-card {
+      background-color: var(--secondary-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .tg-btn {
+      background-color: var(--btn-color);
+      color: var(--btn-text);
+    }
+
+    .tg-btn:active {
+      transform: scale(0.98);
+    }
+
+    .tg-hint {
+      color: var(--hint-color);
+    }
+
+    /* Sahifa almashish animatsiyasi */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* Savol variantlari tugmasi */
+    .option-btn {
+      background-color: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-color);
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--btn-color);
+    }
+
+    .option-btn.selected {
+      background-color: var(--btn-color);
+      border-color: var(--btn-color);
+      color: var(--btn-text);
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected .option-letter {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: var(--btn-text);
+    }
+
+    .option-letter {
+      background-color: var(--secondary-bg);
+      color: var(--btn-color);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Toast bildirishnoma */
+    .toast-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Asosiy konteyner -->
+  <main class="w-full max-w-lg mx-auto min-h-screen flex flex-col justify-between px-4 py-5">
+
+    <!-- ==================== 1. BOSHLASH EKRANI ==================== -->
+    <section id="screen-start" class="animate-fade-up flex flex-col gap-4">
+      <!-- Kitob nishoni va sarlavha -->
+      <div class="tg-card rounded-3xl p-5 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-3"
+             style="background-color: rgba(37, 99, 235, 0.12); color: var(--btn-color);">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Oʻtkir Hoshimov — «Dunyoning ishlari»</span>
+        </div>
+
+        <h1 class="text-2xl font-extrabold tracking-tight leading-snug mb-1.5">
+          Adabiyotdan onlayn test
+        </h1>
+        <p class="tg-hint text-sm leading-relaxed">
+          Qissa mazmuni, qahramonlar taqdiri va muhim badiiy detallar boʻyicha bilimingizni halol sinab koʻring.
+        </p>
+
+        <!-- Telegram foydalanuvchi ko'rsatkichi (agar aniqlansa) -->
+        <div id="tg-user-badge" class="hidden mt-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs"
+             style="background-color: var(--bg-color); border: 1px solid var(--border-color);">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 tg-btn" id="tg-avatar-initial">
+            U
+          </div>
+          <div class="min-w-0">
+            <p class="font-semibold truncate" id="tg-user-label">Telegram foydalanuvchisi</p>
+            <p class="tg-hint truncate" id="tg-user-sub">@username</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qoidalar ro'yxati -->
+      <div class="tg-card rounded-3xl p-5 shadow-sm">
+        <h2 class="text-sm font-bold uppercase tracking-wider tg-hint mb-3.5 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          Test qoidalari (Anti-Cheat)
+        </h2>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold"
+                  style="background-color: rgba(37, 99, 235, 0.12); color: var(--btn-color);">1</span>
+            <span>Jami <strong>30 ta savol</strong> — har bir savol va 4 ta variant tartibi tasodifiy aralashtiriladi.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold"
+                  style="background-color: rgba(245, 158, 11, 0.14); color: #d97706;">2</span>
+            <span>Har bir savol uchun <strong id="rule-time-label">25 soniya</strong> vaqt beriladi. Vaqt tugasa, keyingi savolga oʻtiladi.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold"
+                  style="background-color: rgba(239, 68, 68, 0.14); color: #dc2626;">3</span>
+            <span>Test paytida <strong>boshqa ilovaga oʻtish yoki chiqish taqiqlanadi</strong>. 1-martada ogohlantirish, 2-martada test avtomatik yakunlanadi!</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold"
+                  style="background-color: rgba(16, 185, 129, 0.14); color: #059669;">4</span>
+            <span>Har bir ishtirokchiga faqat <strong>1 ta urinish</strong> beriladi. Matn nusxalash oʻchirilgan.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Ism-familiya kiritish va boshlash -->
+      <div class="tg-card rounded-3xl p-5 shadow-sm">
+        <label for="input-fullname" class="block text-sm font-semibold mb-2">
+          Ism va familiyangiz <span class="text-red-500">*</span>
+        </label>
+        <input
+          id="input-fullname"
+          type="text"
+          maxlength="60"
+          autocomplete="name"
+          placeholder="Masalan: Azizbek Karimov"
+          class="w-full px-4 py-3.5 rounded-2xl text-base font-medium outline-none transition-all"
+          style="background-color: var(--bg-color); border: 1.5px solid var(--border-color); color: var(--text-color);"
+        />
+        <p id="name-error" class="hidden text-xs text-red-500 font-medium mt-2">
+          Iltimos, kamida 3 ta harfdan iborat ism-familiyangizni kiriting.
+        </p>
+
+        <button
+          id="btn-start"
+          type="button"
+          class="tg-btn w-full mt-4 py-4 px-5 rounded-2xl font-bold text-base shadow-md transition-all flex items-center justify-center gap-2"
+        >
+          <span>Testni boshlash</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+
+        <!-- Demo rejim ko'rsatkichi (faqat ?demo=1 bo'lganda) -->
+        <p id="demo-badge-start" class="hidden text-center text-xs mt-3 text-amber-600 font-medium">
+          Demo rejim yoqilgan (?demo=1) — qayta sinash mumkin.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TEST EKRANI ==================== -->
+    <section id="screen-quiz" class="hidden flex-col gap-4">
+      <!-- Yuqori panel: Hisoblagich, Himoya va Taymer -->
+      <div class="tg-card rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <!-- Savol raqami -->
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-xl text-xs font-bold"
+                  style="background-color: rgba(37, 99, 235, 0.12); color: var(--btn-color);">
+              Savol <span id="q-current">1</span> / <span id="q-total">30</span>
+            </span>
+          </div>
+
+          <!-- Qoidabuzarlik indikatori -->
+          <div id="violation-badge"
+               class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold"
+               style="background-color: rgba(16, 185, 129, 0.12); color: #059669;">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span id="violation-text">Himoya: 0/2</span>
+          </div>
+
+          <!-- Soniyalar taymeri -->
+          <div id="timer-pill"
+               class="inline-flex items-center gap-1 px-3 py-1 rounded-xl text-sm font-extrabold tabular-nums transition-colors"
+               style="background-color: rgba(16, 185, 129, 0.14); color: #059669;">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-seconds">25s</span>
+          </div>
+        </div>
+
+        <!-- Taymer progress chizig'i -->
+        <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--bg-color);">
+          <div id="timer-bar" class="h-full rounded-full transition-all duration-300 ease-linear"
+               style="width: 100%; background-color: #10b981;"></div>
+        </div>
+      </div>
+
+      <!-- Savol kartasi -->
+      <div id="question-card" class="tg-card rounded-3xl p-5 shadow-sm animate-fade-up">
+        <p id="question-text" class="text-base sm:text-lg font-bold leading-relaxed mb-5">
+          Savol matni yuklanmoqda...
+        </p>
+
+        <!-- 4 ta javob varianti -->
+        <div id="options-container" class="flex flex-col gap-3">
+          <!-- JavaScript orqali to'ldiriladi -->
+        </div>
+      </div>
+
+      <!-- Umumiy jarayon (pastki kichik chiziq) -->
+      <div class="px-1">
+        <div class="flex justify-between text-xs tg-hint mb-1.5 font-medium">
+          <span>Umumiy jarayon</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--border-color);">
+          <div id="overall-progress-bar" class="h-full rounded-full transition-all duration-300"
+               style="width: 0%; background-color: var(--btn-color);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. NATIJA EKRANI ==================== -->
+    <section id="screen-result" class="hidden flex-col gap-4 animate-fade-up">
+      <div class="tg-card rounded-3xl p-6 shadow-sm text-center">
+        <!-- Holat belgisi -->
+        <div id="result-icon-wrap"
+             class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4"
+             style="background-color: rgba(16, 185, 129, 0.14); color: #059669;">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <div id="result-status-pill"
+             class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2"
+             style="background-color: rgba(16, 185, 129, 0.14); color: #059669;">
+          Muvaffaqiyatli yakunlandi
+        </div>
+
+        <h2 id="result-name" class="text-xl font-extrabold mb-1">Ishtirokchi</h2>
+        <p id="result-tg-meta" class="text-xs tg-hint mb-5"></p>
+
+        <!-- Ball ko'rsatkichi (SHOW_SCORE_IMMEDIATELY = true bo'lsa) -->
+        <div id="score-visible-block" class="hidden">
+          <div class="rounded-2xl p-4 mb-4" style="background-color: var(--bg-color); border: 1px solid var(--border-color);">
+            <p class="text-xs uppercase tracking-wider tg-hint font-semibold mb-1">Toʻplangan natija</p>
+            <div class="flex items-baseline justify-center gap-1.5">
+              <span id="result-score" class="text-4xl font-extrabold" style="color: var(--btn-color);">0</span>
+              <span class="text-lg font-bold tg-hint">/ <span id="result-total">30</span></span>
+            </div>
+            <p id="result-percent" class="text-sm font-bold mt-1" style="color: #059669;">0%</p>
+          </div>
+        </div>
+
+        <!-- Yashirin ball xabari (SHOW_SCORE_IMMEDIATELY = false bo'lsa) -->
+        <div id="score-hidden-block" class="hidden rounded-2xl p-4 mb-4 text-sm leading-relaxed"
+             style="background-color: var(--bg-color); border: 1px solid var(--border-color);">
+          <p class="font-semibold mb-1">Javoblaringiz muvaffaqiyatli qabul qilindi!</p>
+          <p class="tg-hint text-xs">Halollikni taʼminlash maqsadida natijalar tashkilotchi tomonidan eʼlon qilinadi.</p>
+        </div>
+
+        <!-- Statistika katakchalari -->
+        <div class="grid grid-cols-2 gap-3 text-left">
+          <div class="rounded-2xl p-3.5" style="background-color: var(--bg-color); border: 1px solid var(--border-color);">
+            <p class="text-xs tg-hint mb-0.5">Sarflangan vaqt</p>
+            <p id="result-time" class="text-base font-bold tabular-nums">00:00</p>
+          </div>
+          <div class="rounded-2xl p-3.5" style="background-color: var(--bg-color); border: 1px solid var(--border-color);">
+            <p class="text-xs tg-hint mb-0.5">Qoidabuzarlik</p>
+            <p id="result-violations" class="text-base font-bold">0 / 2</p>
+          </div>
+        </div>
+
+        <!-- Server / Google Sheets yuborish holati -->
+        <p id="sync-status" class="hidden text-xs tg-hint mt-4 font-medium"></p>
+      </div>
+
+      <!-- Tugmalar -->
+      <div class="flex flex-col gap-2.5">
+        <button
+          id="btn-copy-summary"
+          type="button"
+          class="tg-card w-full py-3.5 px-5 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Tasdiqlash xulosasini nusxalash</span>
+        </button>
+
+        <button
+          id="btn-close-app"
+          type="button"
+          class="tg-btn w-full py-4 px-5 rounded-2xl font-bold text-base shadow-md transition-all"
+        >
+          Ilovani yopish
+        </button>
+
+        <!-- Faqat ?demo=1 rejimida ko'rinadigan qayta boshlash tugmasi -->
+        <button
+          id="btn-demo-reset"
+          type="button"
+          class="hidden w-full py-3 px-4 rounded-2xl text-xs font-semibold text-amber-600 border border-amber-500/30 bg-amber-500/10"
+        >
+          Demo rejim: Urinishni tozalash va qayta boshlash
+        </button>
+      </div>
+    </section>
+
+    <!-- Pastki mualliflik izohi -->
+    <footer class="text-center text-xs tg-hint pt-6 pb-2">
+      Oʻtkir Hoshimov — «Dunyoning ishlari» • Anti-Cheat Mini App
+    </footer>
+  </main>
+
+  <!-- ==================== OGOHLANTIRISH MODALI (1-QOIDABUZARLIK) ==================== -->
+  <div id="modal-warning"
+       class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl animate-fade-up"
+         style="background-color: var(--secondary-bg); border: 2px solid #ef4444;">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-red-500/15 text-red-600 flex items-center justify-center mb-4">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-red-600 mb-2">
+        Ogohlantirish (<span id="modal-violation-count">1/2</span>)!
+      </h3>
+      <p class="text-sm leading-relaxed mb-5">
+        Test paytida boshqa ilovaga oʻtish yoki oynani yopish taqiqlanadi. Yana bir marta chiqsangiz, test avtomatik yakunlanadi!
+      </p>
+      <button
+        id="btn-resume-quiz"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-white bg-red-600 hover:bg-red-700 active:scale-95 transition-all"
+      >
+        Tushundim, davom etish
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST BILDIRISHNOMA ==================== -->
+  <div id="toast"
+       class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white bg-gray-900/90 shadow-lg whitespace-nowrap">
+    Nusxalandi!
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. ADMIN SOZLAMALARI (CONFIG)
+       Tashkilotchi test qoidalarini shu yerdan osongina o'zgartirishi mumkin.
+       ========================================================================= */
+    const CONFIG = {
+      TIME_PER_QUESTION: 25,          // Har bir savol uchun soniya
+      MAX_VIOLATIONS: 2,              // 1-martada ogohlantirish, 2-martada yakunlash
+      SHOW_SCORE_IMMEDIATELY: true,   // false qilinsa, ball ko'rsatilmaydi (qat'iy tanlovlar uchun)
+      ONE_ATTEMPT_ONLY: true,         // localStorage orqali 1 urinishni cheklash
+      GOOGLE_SHEET_WEBHOOK_URL: ""    // Ixtiyoriy: Google Apps Script Web App URL manzili
+    };
+
+    /* =========================================================================
+       2. 30 TA O'RTA DARAJADAGI SAVOLLAR BAZASI ("Dunyoning ishlari")
+       Har bir obyektda: q (savol), correct (to'g'ri javob), distractors (3 ta chalg'ituvchi)
+       ========================================================================= */
+    const QUESTIONS = [
+      {
+        q: "«Oq, oydin kechalar» hikoyasida onasi Yetti ogʻayni yulduzlari orasidan nega aynan toʻrtinchi yulduzni oʻziga tanlaydi?",
+        correct: "Eng kichkina, «yetimcha» yulduz boʻlgani uchun",
+        distractors: [
+          "Eng yorugʻ va chiroyli yulduz boʻlgani uchun",
+          "Oʻgʻlining tugʻilgan oyiga toʻgʻri kelgani uchun",
+          "Oyga eng yaqin joylashgani uchun"
+        ]
+      },
+      {
+        q: "«Haqqush» hikoyasidagi afsonaga koʻra, Ilhaq va Ishoq nima sababdan qushga aylantirib qoʻyilgan?",
+        correct: "Noahil boʻlib, ikki oʻrtada onalarini adoyi tamom qilganlari uchun",
+        distractors: [
+          "Birovning haqiga xiyonat qilib, oʻgʻirlik qilganlari uchun",
+          "Urushdan qochib, togʻlarga berkinib olganlari uchun",
+          "Otasining vasiyatini bajarmaganlari uchun"
+        ]
+      },
+      {
+        q: "«Qarz» hikoyasida onasi pensiya pulini «qarzlarimga beraman» deganida, aslida bu pul nimalarga sarflangan boʻlib chiqadi?",
+        correct: "Mahalladagi qoʻshni bolalarga tugʻilgan kun sovgʻalari olib berishga",
+        distractors: [
+          "Eski qarzlarini doʻkondorga boʻlib-boʻlib toʻlashga",
+          "Masjid va mahalla hasharlariga ehson qilishga",
+          "Oʻgʻillarining oʻqishi uchun yigʻib qoʻyishga"
+        ]
+      },
+      {
+        q: "«Ikki afsona» hikoyasida onasi aytib bergan oftob haqidagi afsonaga koʻra, yer yuzidagi eng yaxshi odam kim?",
+        correct: "Yer yuzini iflos narsalardan tozalaydigan odam",
+        distractors: [
+          "Eng koʻp daraxt ekib, bogʻ yaratgan odam",
+          "Boshqalarga sadaqa va ehson ulashadigan odam",
+          "Ilm oʻrganib, bolalarga saboq beradigan odam"
+        ]
+      },
+      {
+        q: "«Gilam paypoq» hikoyasida onasining oyoq ogʻrigʻiga chalinib qolishiga nima sabab boʻlgan?",
+        correct: "Qorli kechada kasal oʻgʻlini Hoji buvinikiga sarpoychan koʻtarib borgani",
+        distractors: [
+          "Pioner lagerida muzdek suv sepib yoʻlka supurgani",
+          "Qishda Qonqus anhoridan muz yorib suv tashigani",
+          "Urush yillarida dalada poyabzalsiz paxta tergani"
+        ]
+      },
+      {
+        q: "«Eng ogʻir gunoh» hikoyasida muallif alam ustida tolqonli tovoqni yerga urib toʻkib yuborganida, onasi otasiga nima deb javob beradi?",
+        correct: "Oʻgʻir agʻdarilib, tolqon toʻkilib ketdi",
+        distractors: [
+          "Kichik oʻgʻlingiz jahl qilib toʻkib yubordi",
+          "Mushuk sakrab tovoqni agʻdarib ketdi",
+          "Bugun tolqon qilishga yongʻoq yetmadi"
+        ]
+      },
+      {
+        q: "«Bola yigʻisi» hikoyasida mashinaning yangi gʻilofi loy boʻlishidan xavotirlanib, «Birovning bolasi boʻlsa, sizga nima?» degan oʻgʻliga onasi qanday javob beradi?",
+        correct: "«Yigʻlab turgan bolaning begonasi boʻladimi?»",
+        distractors: [
+          "«Yaxshilik qilsang, ertaga oʻzingga qaytadi»",
+          "«Mashinaning gʻilofi kir boʻlsa, yuvib olasan»",
+          "«Sening ham bolalaring bor-ku, uyalmaysanmi?»"
+        ]
+      },
+      {
+        q: "«Xiyonat» hikoyasida maktab issiqxonasining oynasini kim sindiradi va sinf rahbari oldida ayb kimga toʻnkaladi?",
+        correct: "Qahramon sindiradi, aybni muallifga toʻnkaydi",
+        distractors: [
+          "Damin sindiradi, aybni Qahramonga toʻnkaydi",
+          "Muallif bilmay sindirib qoʻyadi, aybni Valiga toʻnkaydi",
+          "Joʻraboshi sindiradi, aybni Xoʻjaga toʻnkaydi"
+        ]
+      },
+      {
+        q: "«Surat» hikoyasida onasi shoshib turgan oʻgʻlidan nima sababdan «Suratga tushaylik» deb iltimos qiladi?",
+        correct: "«Yaqinda men oʻlaman» deydi",
+        distractors: [
+          "«Yangi kitobingga qoʻyasan» deydi",
+          "«Opangnikiga esdalik qilib beraman» deydi",
+          "«Katta boʻlganingda eslab yurasan» deydi"
+        ]
+      },
+      {
+        q: "«Kitob» hikoyasida muallif har gal yangi kitobi chiqqanda uning birinchi nusxasiga onasi uchun qanday dastxat yozib berardi?",
+        correct: "«Birinchi oʻqituvchim — onamga!»",
+        distractors: [
+          "«Suyangan togʻim — onajonimga!»",
+          "«Mehribon volidamga cheksiz hurmat bilan!»",
+          "«Dunyodagi eng yaxshi onaga!»"
+        ]
+      },
+      {
+        q: "«Mahallaning «shayxi»» hikoyasida umrida hech qachon yigʻlamagan Shayx qachon qattiq faryod chekib yigʻlaydi?",
+        correct: "Muallifning onasining yigirmasida, uning xonasiga kirganida",
+        distractors: [
+          "Oʻz onasi urushdan keyin vafot etgan kuni",
+          "Eski choyxona va hujrasi buzib tashlanganda",
+          "Toʻyda yigitlar uni masxara qilib kulishganida"
+        ]
+      },
+      {
+        q: "««Toy»» hikoyasida Niso xolaning soʻzlaridan maʼlum boʻlishicha, Toyirjon (Toy) muallifga aslida kim boʻlib chiqadi?",
+        correct: "Koʻkaldosh (emikdosh) ukasi",
+        distractors: [
+          "Uzoq qarindosh amakivachchasi",
+          "Otasining doʻstining yolgʻiz oʻgʻli",
+          "Urush yillarida asrab olingan tutingan ukasi"
+        ]
+      },
+      {
+        q: "«Qanoat» hikoyasida otasi jahl ustida onasini urib qovogʻini koʻkartirib qoʻyganda, onasi qoʻshnisi Kelinoyiga yuzidagi izni qanday izohlaydi?",
+        correct: "Oʻtin yorayotganimda sarjin tegib ketdi, deydi",
+        distractors: [
+          "Qorongʻida eshik kesakisiga urilib ketdim, deydi",
+          "Supadan sirgʻanib yiqilib tushdim, deydi",
+          "Bolalar oʻynab turib bilmay tegib ketdi, deydi"
+        ]
+      },
+      {
+        q: "«Sovchilar» hikoyasida muallim Toʻlaganxoʻja tomondan kelgan sovchilarga oxir-oqibat nima sababdan rad javobi beriladi?",
+        correct: "Ularning urugʻida ruhiy kasallik borligi maʼlum boʻlgani uchun",
+        distractors: [
+          "Toʻlaganxoʻja urushga bormaganligi otasiga yoqmagani uchun",
+          "Opasining oʻzi boshqa yigitni yoqtirgani uchun",
+          "Sovchilar juda koʻp sep va qalin talab qilgani uchun"
+        ]
+      },
+      {
+        q: "«Ermon buvaning tilagi» hikoyasida Ermon buva nima uchun oʻgʻliga Oltmishvoy deb ism qoʻygan?",
+        correct: "Ermon buva oltmish yoshga kirganda tugʻilgani uchun",
+        distractors: [
+          "Habiba buvi koʻp farzand koʻrib, bu oʻgʻli kenjasi boʻlgani uchun",
+          "Oltmish kunlik chilla paytida dunyoga kelgani uchun",
+          "Oltmish yoshgacha yashasin deb niyat qilgani uchun"
+        ]
+      },
+      {
+        q: "Habiba buvi vafot etgach, uning yigirmasi uchun Ermon buva qanday yoʻl tutadi?",
+        correct: "Oltmishvoy kelganda toʻy qilaman deb asragan ola sigirini sotadi",
+        distractors: [
+          "Hovlisidagi katta tut daraxtini sotib, ehson qiladi",
+          "Qoʻshnilardan qarz olib, mahallaga katta osh beradi",
+          "Uch xum tut shinnisini bozorda sotib pul qiladi"
+        ]
+      },
+      {
+        q: "«Mening Acha xolam» hikoyasida loʻli Acha xola uch ayolga ochgan follardan qaysi biri amalda toʻgʻri chiqadi?",
+        correct: "Muallifning togʻasi urushdan tirik qaytib keladi",
+        distractors: [
+          "Xayri opaning eri Asqar aka gospitaldan qaytadi",
+          "Hoji buvining yolgʻiz oʻgʻli uch yildan keyin topiladi",
+          "Uchala ayolning ham yaqinlari eson-omon qaytadi"
+        ]
+      },
+      {
+        q: "«Imon» hikoyasida doktor Achinskiy yarim kechada qor kechib kelib, kichik akasini davolagani uchun otasi uzatgan bir xalta turshakni nega olmaydi?",
+        correct: "«Bolaga kompot qiling, isitma tushadi» deydi",
+        distractors: [
+          "«Men davlatdan maosh olaman, sovgʻa kerakmas» deydi",
+          "«Turshak oʻrniga pul bersangiz boʻladi» deydi",
+          "«Hozir shoshyapman, keyinroq olib ketaman» deydi"
+        ]
+      },
+      {
+        q: "«Imon» hikoyasida Dalavoy «Oʻrtoq Toshevga qurugʻidan obkeb beraman dedim» deganda nimani nazarda tutgan va onasi uni qanday tushungan?",
+        correct: "Dalavoy pul (pora)ni, onasi esa quruq turshakni tushungan",
+        distractors: [
+          "Dalavoy quruq oʻtinni, onasi esa quruq mevalarni tushungan",
+          "Dalavoy qimmatbaho gilamni, onasi esa quruq nonni tushungan",
+          "Dalavoy aroqni, onasi esa quritilgan qurutni tushungan"
+        ]
+      },
+      {
+        q: "«Opamni topib oldim» hikoyasida onasi muallif bilan birga Oʻqchi mahallasidan kimni izlab topadi?",
+        correct: "Otasining avvalgi turmushidan boʻlgan katta qizi Bashorat opani",
+        distractors: [
+          "Urush paytida yoʻqolib qolgan oʻzining singlisini",
+          "Ammasi bilan arazlashib koʻchib ketgan xolasini",
+          "Otasining Toshkentdagi yaqin qarindoshini"
+        ]
+      },
+      {
+        q: "«Bozor» hikoyasida onasi besh yuz soʻmga sotmoqchi boʻlgan Qoraquloq echkasini nega atigi 150 soʻmga berib yuboradi?",
+        correct: "Xaridor va dallol uni sil kasalidan tuzalgan yetim bolaga olyapmiz deb aldashgani uchun",
+        distractors: [
+          "Kech tushib, bozor tarqab ketgani va echkini uyga qaytarish qiyinligi uchun",
+          "Dallol echkini kasal deb ayblab narxini tushirib yuborgani uchun",
+          "Oʻgʻliga pufayka olishga 150 soʻm yetadi deb oʻylagani uchun"
+        ]
+      },
+      {
+        q: "«Poʻstdumbali moshkichiri» hikoyasida Naim sartarosh nima maqsadda kechasi muallifning uyiga moshkichiri olib keladi?",
+        correct: "Yolgʻon hikoyalari asosida yozilgan maqolani «bosdi-bosdi» qilib, sudga tushmaslik uchun",
+        distractors: [
+          "Gazetada uni maqtab yozib, personalniy pensiya olib berishi uchun",
+          "Onasining tugʻilgan kuni bilan tabriklash uchun",
+          "Oʻzining eski sartaroshxonasini buzdirmaslikda yordam soʻrash uchun"
+        ]
+      },
+      {
+        q: "«Oltin baldoq» hikoyasida Sepkilli xola oʻgʻirlagan deb gumon qilingan oltin oybaldoq aslida qayerdan topiladi?",
+        correct: "Onasining sandiqdagi toʻrkoʻylagiga ilinib qolgan ekan",
+        distractors: [
+          "Hovlidagi bodom tagidagi tuproq orasidan chiqadi",
+          "Ammasi uyiga ketayotganda tuguniga tushib qolgan ekan",
+          "Kichkina ukasi oʻynab sandiq orqasiga tashlab yuborgan ekan"
+        ]
+      },
+      {
+        q: "«Oltin baldoq» hikoyasida begunoh qoʻshnisiga tuhmat qilganidan qattiq ezilgan onasi Hakim akaning toʻyida qanday ish qiladi?",
+        correct: "«Kelin salom» paytida kelinning qulogʻiga oʻzining oltin oybaldogʻini taqib qoʻyadi",
+        distractors: [
+          "Hamma mehmonlar oldida Sepkilli xoladan tiz choʻkib uzr soʻraydi",
+          "Kelinga yangi atlas koʻylak va gilam sovgʻa qiladi",
+          "Toʻy xarajatlarining yarmini oʻz zimmasiga oladi"
+        ]
+      },
+      {
+        q: "«Oʻris bolaning oyisi» hikoyasida maktabga komissiya kelgan kuni Zebi xola qanday kutilmagan ish qiladi?",
+        correct: "Sinf derazasini ochib, och qolmasin deb Valiga ikkita issiq arpa non uzatadi",
+        distractors: [
+          "Darsga kirib, komissiya oldida dutor chalib qoʻshiq aytadi",
+          "Valini urgan joʻraboshini sinf ichida tayoq bilan quvlaydi",
+          "Komissiya aʼzolariga sumalak va patir non olib keladi"
+        ]
+      },
+      {
+        q: "«Xoʻja» hikoyasida Xoʻjaning taqdiri keyinchalik qanday kechadi?",
+        correct: "Onasi bilan Chirchiqqa ketib, yillar oʻtib choʻntakkesarlik ustida qoʻlga tushadi",
+        distractors: [
+          "Chirchiqda maktabni bitirib, katta kemada dengizchi boʻladi",
+          "Dadasining oldiga qaytib kelib, muallif bilan birga oʻqishni davom ettiradi",
+          "Onasi vafot etgach, buvisining qaramogʻida qolib uylanadi"
+        ]
+      },
+      {
+        q: "«Oy quyoshdan nur oladi» hikoyasida Risolat opa nima sababdan Afzalxon akaning uylanish taklifini rad etadi?",
+        correct: "Urushda halok boʻlgan eri Yoʻldoshga sadoqati tufayli",
+        distractors: [
+          "Afzalxon akaning onasi (ammasi) bu nikohga qarshi chiqqani uchun",
+          "Qaynonasi Xolposh xolani yolgʻiz tashlab ketolmagani uchun",
+          "Andijonga koʻchib ketishga majbur boʻlgani uchun"
+        ]
+      },
+      {
+        q: "«Pistachi» hikoyasida soliqchi Dalavoy echkini tortib olib ketayotganda onasi nima uchun uni qattiq qargʻaydi?",
+        correct: "Dalavoy uning bolalarini «qirgʻin-qiyshiq bolalar» deb haqorat qilgani uchun",
+        distractors: [
+          "Dalavoy bolalarning koʻz oldida otini qamchi bilan ayovsiz urgani uchun",
+          "Echkidan boshqa hech qanday mol-mulklari qolmagani uchun",
+          "Dalavoy onasining oʻzini itarib yiqitib yuborgani uchun"
+        ]
+      },
+      {
+        q: "«Usta» hikoyasida Abdujabbor usta muallifga «Poshsha oyimdan olgan qarzim» deb bergan oʻn soʻm pul aslida qanday paydo boʻlgan edi?",
+        correct: "Onasi ichkilikka qoʻli bilan pul berishni gunoh bilib, narvon tagiga ikki marta besh soʻmlik tashlab qoʻygan edi",
+        distractors: [
+          "Onasi ustaning xotini kasal boʻlganda dori-darmon uchun berib turgan edi",
+          "Usta tom yopayotganda onasidan avans sifatida olib, qaytarmagan edi",
+          "Onasi ustaning bolalariga kiyim olib bersin deb qarzga bergan edi"
+        ]
+      },
+      {
+        q: "«Kaltakesakning dumi» hikoyasida onasi chayqovchi Huri satangni gazetaga urib chiqarmaslikni soʻraganda, uni nimaga oʻxshatadi?",
+        correct: "Kaltakesakning dumiga — uzganing bilan boshqasi oʻsib chiqaveradi",
+        distractors: [
+          "Yovvoyi oʻtga — yulib tashlasang ham ildizi qoladi",
+          "Ilonning terisiga — tashlab yana yangisini kiyaveradi",
+          "Ari uyasiga — tegsang, barchasi yopirilib chaqadi"
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. TELEGRAM WEB APP VA ILOVA HOLATI (STATE)
+       ========================================================================= */
+    const tg = window.Telegram?.WebApp || null;
+    const urlParams = new URLSearchParams(window.location.search);
+    const IS_DEMO = urlParams.get("demo") === "1";
+
+    // Telegram Mini App ni ishga tushirish va ekranga yoyish
+    try {
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        if (typeof tg.enableClosingConfirmation === "function") {
+          tg.enableClosingConfirmation();
+        }
+      }
+    } catch (e) {
+      // Oddiy brauzerda xatosiz ishlashi uchun
+    }
+
+    const tgUser = tg?.initDataUnsafe?.user || null;
+    const STORAGE_KEY = `dunyoning_ishlari_quiz_v1_${tgUser?.id || "guest"}`;
+
+    const state = {
+      phase: "start",           // "start" | "quiz" | "result"
+      participantName: "",
+      shuffledQuestions: [],
+      currentIndex: 0,
+      score: 0,
+      unanswered: 0,
+      violations: 0,
+      lastViolationAt: 0,
+      isPausedByModal: false,
+      isAdvancing: false,
+      timeLeft: CONFIG.TIME_PER_QUESTION,
+      timerInterval: null,
+      quizStartedAt: 0,
+      finalResult: null
+    };
+
+    /* =========================================================================
+       4. DOM ELEMENTLARINI BOG'LASH
+       ========================================================================= */
+    const els = {
+      screenStart: document.getElementById("screen-start"),
+      screenQuiz: document.getElementById("screen-quiz"),
+      screenResult: document.getElementById("screen-result"),
+
+      tgUserBadge: document.getElementById("tg-user-badge"),
+      tgAvatarInitial: document.getElementById("tg-avatar-initial"),
+      tgUserLabel: document.getElementById("tg-user-label"),
+      tgUserSub: document.getElementById("tg-user-sub"),
+      ruleTimeLabel: document.getElementById("rule-time-label"),
+      inputFullname: document.getElementById("input-fullname"),
+      nameError: document.getElementById("name-error"),
+      btnStart: document.getElementById("btn-start"),
+      demoBadgeStart: document.getElementById("demo-badge-start"),
+
+      qCurrent: document.getElementById("q-current"),
+      qTotal: document.getElementById("q-total"),
+      violationBadge: document.getElementById("violation-badge"),
+      violationText: document.getElementById("violation-text"),
+      timerPill: document.getElementById("timer-pill"),
+      timerSeconds: document.getElementById("timer-seconds"),
+      timerBar: document.getElementById("timer-bar"),
+      questionCard: document.getElementById("question-card"),
+      questionText: document.getElementById("question-text"),
+      optionsContainer: document.getElementById("options-container"),
+      overallProgressLabel: document.getElementById("overall-progress-label"),
+      overallProgressBar: document.getElementById("overall-progress-bar"),
+
+      resultIconWrap: document.getElementById("result-icon-wrap"),
+      resultStatusPill: document.getElementById("result-status-pill"),
+      resultName: document.getElementById("result-name"),
+      resultTgMeta: document.getElementById("result-tg-meta"),
+      scoreVisibleBlock: document.getElementById("score-visible-block"),
+      scoreHiddenBlock: document.getElementById("score-hidden-block"),
+      resultScore: document.getElementById("result-score"),
+      resultTotal: document.getElementById("result-total"),
+      resultPercent: document.getElementById("result-percent"),
+      resultTime: document.getElementById("result-time"),
+      resultViolations: document.getElementById("result-violations"),
+      syncStatus: document.getElementById("sync-status"),
+      btnCopySummary: document.getElementById("btn-copy-summary"),
+      btnCloseApp: document.getElementById("btn-close-app"),
+      btnDemoReset: document.getElementById("btn-demo-reset"),
+
+      modalWarning: document.getElementById("modal-warning"),
+      modalViolationCount: document.getElementById("modal-violation-count"),
+      btnResumeQuiz: document.getElementById("btn-resume-quiz"),
+      toast: document.getElementById("toast")
+    };
+
+    /* =========================================================================
+       5. YORDAMCHI FUNKSIYALAR
+       ========================================================================= */
+    // Fisher-Yates aralashtirish algoritmi
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Soniyalarni mm:ss formatga o'tkazish
+    function formatDuration(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mins = String(Math.floor(s / 60)).padStart(2, "0");
+      const secs = String(s % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    // Toast bildirishnoma ko'rsatish
+    let toastTimer = null;
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.remove("hidden");
+      els.toast.classList.add("toast-enter");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    // Ekranlarni almashtirish
+    function showScreen(name) {
+      state.phase = name;
+      els.screenStart.classList.toggle("hidden", name !== "start");
+      els.screenStart.classList.toggle("flex", name === "start");
+
+      els.screenQuiz.classList.toggle("hidden", name !== "quiz");
+      els.screenQuiz.classList.toggle("flex", name === "quiz");
+
+      els.screenResult.classList.toggle("hidden", name !== "result");
+      els.screenResult.classList.toggle("flex", name === "result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Qoidabuzarlik indikatorini yangilash
+    function updateViolationUI() {
+      els.violationText.textContent = `Himoya: ${state.violations}/${CONFIG.MAX_VIOLATIONS}`;
+      if (state.violations === 0) {
+        els.violationBadge.style.backgroundColor = "rgba(16, 185, 129, 0.12)";
+        els.violationBadge.style.color = "#059669";
+      } else {
+        els.violationBadge.style.backgroundColor = "rgba(239, 68, 68, 0.14)";
+        els.violationBadge.style.color = "#dc2626";
+      }
+    }
+
+    /* =========================================================================
+       6. ANTI-CHEAT HIMOYA MEXANIZMLARI
+       ========================================================================= */
+    function initAntiCheatGuards() {
+      // Sichqoncha o'ng tugmasi (kontekst menyu) ni bloklash
+      document.addEventListener("contextmenu", (e) => {
+        if (e.target.tagName !== "INPUT") {
+          e.preventDefault();
+        }
+      });
+
+      // Nusxalash, qirqish va joylashni bloklash
+      ["copy", "cut", "paste"].forEach((evt) => {
+        document.addEventListener(evt, (e) => {
+          if (state.phase === "quiz") {
+            e.preventDefault();
+            showToast("Test paytida nusxalash taqiqlanadi!");
+          }
+        });
+      });
+
+      // Klaviatura qisqa tugmalarini bloklash (Ctrl+C, Ctrl+A, Ctrl+U, F12 va h.k.)
+      document.addEventListener("keydown", (e) => {
+        const key = e.key.toLowerCase();
+        const isCtrl = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (isCtrl && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (isCtrl && ["u", "s", "p"].includes(key)) ||
+          (state.phase === "quiz" && isCtrl && ["c", "a", "x", "v"].includes(key))
+        ) {
+          e.preventDefault();
+          if (state.phase === "quiz") {
+            showToast("Bu amal test paytida taqiqlangan!");
+          }
+        }
+      });
+
+      // Boshqa ilovaga o'tish / tab almashtirishni aniqlash (1.5s debounce bilan)
+      function handleAppLeave() {
+        if (state.phase !== "quiz" || state.isPausedByModal) return;
+
+        const now = Date.now();
+        if (now - state.lastViolationAt < 1500) return; // Takroriy hisoblashning oldini olish
+        state.lastViolationAt = now;
+
+        state.violations += 1;
+        updateViolationUI();
+
+        try {
+          tg?.HapticFeedback?.notificationOccurred("error");
+        } catch (_) {}
+
+        if (state.violations >= CONFIG.MAX_VIOLATIONS) {
+          // 2-qoidabuzarlik: testni darhol yakunlash
+          finishQuiz("Qoidabuzarlik (chiqib ketdi)");
+        } else {
+          // 1-qoidabuzarlik: taymerni to'xtatib, qizil ogohlantirish chiqarish
+          pauseTimer();
+          state.isPausedByModal = true;
+          els.modalViolationCount.textContent = `${state.violations}/${CONFIG.MAX_VIOLATIONS}`;
+          els.modalWarning.classList.remove("hidden");
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          handleAppLeave();
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        handleAppLeave();
+      });
+    }
+
+    /* =========================================================================
+       7. TEST MANTIQI VA TAYMER
+       ========================================================================= */
+    function startQuiz() {
+      const nameVal = els.inputFullname.value.trim();
+      if (nameVal.length < 3) {
+        els.nameError.classList.remove("hidden");
+        els.inputFullname.focus();
+        return;
+      }
+      els.nameError.classList.add("hidden");
+
+      // Savollar va har bir savolning 4 variantini aralashtirish
+      state.participantName = nameVal;
+      state.shuffledQuestions = shuffleArray(QUESTIONS).map((item) => ({
+        q: item.q,
+        correct: item.correct,
+        options: shuffleArray([item.correct, ...item.distractors])
+      }));
+
+      state.currentIndex = 0;
+      state.score = 0;
+      state.unanswered = 0;
+      state.violations = 0;
+      state.lastViolationAt = 0;
+      state.isPausedByModal = false;
+      state.isAdvancing = false;
+      state.quizStartedAt = Date.now();
+
+      els.qTotal.textContent = String(state.shuffledQuestions.length);
+      updateViolationUI();
+      showScreen("quiz");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.shuffledQuestions.length;
+      const current = state.shuffledQuestions[state.currentIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      els.qCurrent.textContent = String(state.currentIndex + 1);
+      els.questionText.textContent = current.q;
+
+      // Umumiy progress bar
+      const pct = Math.round((state.currentIndex / total) * 100);
+      els.overallProgressLabel.textContent = `${pct}%`;
+      els.overallProgressBar.style.width = `${pct}%`;
+
+      // Kartaga yengil animatsiya berish
+      els.questionCard.classList.remove("animate-fade-up");
+      void els.questionCard.offsetWidth;
+      els.questionCard.classList.add("animate-fade-up");
+
+      // Variantlarni yaratish
+      els.optionsContainer.innerHTML = "";
+      current.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full text-left p-3.5 rounded-2xl flex items-start gap-3 font-medium text-sm sm:text-base";
+        btn.innerHTML = `
+          <span class="option-letter w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+            ${letters[idx]}
+          </span>
+          <span class="leading-snug flex-1">${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswerSelect(optText, btn));
+        els.optionsContainer.appendChild(btn);
+      });
+
+      state.isAdvancing = false;
+      startQuestionTimer();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function startQuestionTimer() {
+      pauseTimer();
+      state.timeLeft = CONFIG.TIME_PER_QUESTION;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        if (state.isPausedByModal || state.phase !== "quiz") return;
+
+        state.timeLeft -= 1;
+        updateTimerUI();
+
+        if (state.timeLeft <= 0) {
+          pauseTimer();
+          state.unanswered += 1;
+          moveToNextQuestion();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function resumeTimer() {
+      if (state.phase !== "quiz" || state.timerInterval) return;
+      state.timerInterval = setInterval(() => {
+        if (state.isPausedByModal || state.phase !== "quiz") return;
+
+        state.timeLeft -= 1;
+        updateTimerUI();
+
+        if (state.timeLeft <= 0) {
+          pauseTimer();
+          state.unanswered += 1;
+          moveToNextQuestion();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const ratio = Math.max(0, state.timeLeft / CONFIG.TIME_PER_QUESTION);
+      els.timerSeconds.textContent = `${state.timeLeft}s`;
+      els.timerBar.style.width = `${ratio * 100}%`;
+
+      if (state.timeLeft <= 5) {
+        // Oxirgi 5 soniya: qizil
+        els.timerBar.style.backgroundColor = "#ef4444";
+        els.timerPill.style.backgroundColor = "rgba(239, 68, 68, 0.14)";
+        els.timerPill.style.color = "#dc2626";
+      } else if (state.timeLeft <= 10) {
+        // O'rta ogohlantirish: sariq/amber
+        els.timerBar.style.backgroundColor = "#f59e0b";
+        els.timerPill.style.backgroundColor = "rgba(245, 158, 11, 0.14)";
+        els.timerPill.style.color = "#d97706";
+      } else {
+        // Yetarli vaqt: yashil
+        els.timerBar.style.backgroundColor = "#10b981";
+        els.timerPill.style.backgroundColor = "rgba(16, 185, 129, 0.14)";
+        els.timerPill.style.color = "#059669";
+      }
+    }
+
+    function handleAnswerSelect(selectedText, clickedBtn) {
+      if (state.isAdvancing || state.isPausedByModal) return;
+      state.isAdvancing = true;
+      pauseTimer();
+
+      // Barcha tugmalarni qulflash (to'g'ri/noto'g'ri ekanini oshkor qilmasdan)
+      const allBtns = els.optionsContainer.querySelectorAll("button");
+      allBtns.forEach((b) => { b.disabled = true; });
+      clickedBtn.classList.add("selected");
+
+      try {
+        tg?.HapticFeedback?.impactOccurred("light");
+      } catch (_) {}
+
+      const current = state.shuffledQuestions[state.currentIndex];
+      if (selectedText === current.correct) {
+        state.score += 1;
+      }
+
+      setTimeout(() => {
+        moveToNextQuestion();
+      }, 340);
+    }
+
+    function moveToNextQuestion() {
+      state.currentIndex += 1;
+      if (state.currentIndex >= state.shuffledQuestions.length) {
+        finishQuiz("Muvaffaqiyatli yakunlandi");
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    /* =========================================================================
+       8. TESTNI YAKUNLASH VA NATIJALARNI YUBORISH
+       ========================================================================= */
+    function finishQuiz(statusText) {
+      pauseTimer();
+      els.modalWarning.classList.add("hidden");
+      state.isPausedByModal = false;
+
+      const total = state.shuffledQuestions.length || QUESTIONS.length;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - state.quizStartedAt) / 1000));
+      const percentage = Math.round((state.score / total) * 100);
+
+      const resultPayload = {
+        name: state.participantName,
+        telegram_id: tgUser?.id || "",
+        username: tgUser?.username ? `@${tgUser.username}` : "",
+        score: state.score,
+        total: total,
+        percentage: percentage,
+        time_spent: formatDuration(elapsedSec),
+        time_spent_sec: elapsedSec,
+        violations: state.violations,
+        status: statusText,
+        timestamp: new Date().toLocaleString("uz-UZ")
+      };
+
+      state.finalResult = resultPayload;
+
+      // 1 urinish cheklovi uchun localStorage ga saqlash
+      if (CONFIG.ONE_ATTEMPT_ONLY) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(resultPayload));
+        } catch (_) {}
+      }
+
+      renderResultScreen(resultPayload);
+      sendResultsToBackends(resultPayload);
+    }
+
+    function renderResultScreen(res) {
+      const isViolationEnd = res.status.toLowerCase().includes("qoidabuzarlik");
+
+      els.resultName.textContent = res.name;
+      els.resultTgMeta.textContent = [res.username, res.telegram_id ? `ID: ${res.telegram_id}` : ""]
+        .filter(Boolean)
+        .join(" • ");
+
+      els.resultStatusPill.textContent = res.status;
+      if (isViolationEnd) {
+        els.resultIconWrap.style.backgroundColor = "rgba(239, 68, 68, 0.14)";
+        els.resultIconWrap.style.color = "#dc2626";
+        els.resultIconWrap.innerHTML = `
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>`;
+        els.resultStatusPill.style.backgroundColor = "rgba(239, 68, 68, 0.14)";
+        els.resultStatusPill.style.color = "#dc2626";
+      } else {
+        els.resultIconWrap.style.backgroundColor = "rgba(16, 185, 129, 0.14)";
+        els.resultIconWrap.style.color = "#059669";
+        els.resultIconWrap.innerHTML = `
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>`;
+        els.resultStatusPill.style.backgroundColor = "rgba(16, 185, 129, 0.14)";
+        els.resultStatusPill.style.color = "#059669";
+      }
+
+      if (CONFIG.SHOW_SCORE_IMMEDIATELY) {
+        els.scoreVisibleBlock.classList.remove("hidden");
+        els.scoreHiddenBlock.classList.add("hidden");
+        els.resultScore.textContent = String(res.score);
+        els.resultTotal.textContent = String(res.total);
+        els.resultPercent.textContent = `${res.percentage}% toʻgʻri javob`;
+      } else {
+        els.scoreVisibleBlock.classList.add("hidden");
+        els.scoreHiddenBlock.classList.remove("hidden");
+      }
+
+      els.resultTime.textContent = res.time_spent;
+      els.resultViolations.textContent = `${res.violations} / ${CONFIG.MAX_VIOLATIONS}`;
+
+      if (IS_DEMO) {
+        els.btnDemoReset.classList.remove("hidden");
+      }
+
+      showScreen("result");
+    }
+
+    async function sendResultsToBackends(payload) {
+      // 1) Telegram botga to'g'ridan-to'g'ri yuborish (KeyboardButton orqali ochilganda ishlaydi)
+      try {
+        if (tg && typeof tg.sendData === "function") {
+          tg.sendData(JSON.stringify(payload));
+        }
+      } catch (_) {
+        // Inline/Menu button orqali ochilganda sendData cheklanishi mumkin
+      }
+
+      // 2) Google Sheets Webhook (agar CONFIG da ko'rsatilgan bo'lsa)
+      if (CONFIG.GOOGLE_SHEET_WEBHOOK_URL && CONFIG.GOOGLE_SHEET_WEBHOOK_URL.trim() !== "") {
+        els.syncStatus.classList.remove("hidden");
+        els.syncStatus.textContent = "Natija jadvalga yuborilmoqda...";
+
+        try {
+          await fetch(CONFIG.GOOGLE_SHEET_WEBHOOK_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          els.syncStatus.textContent = "✓ Natija tashkilotchi jadvaliga muvaffaqiyatli yuborildi.";
+        } catch (err) {
+          els.syncStatus.textContent = "⚠ Jadvalga yuborishda internet xatoligi yuz berdi. Xulosani nusxalab yuboring.";
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. NUSXALASH VA TUGMA HODISALARI
+       ========================================================================= */
+    function copyTextFallback(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Tasdiqlash xulosasi nusxalandi!");
+      } catch (_) {
+        showToast("Nusxalab boʻlmadi.");
+      }
+      document.body.removeChild(temp);
+    }
+
+    els.btnStart.addEventListener("click", startQuiz);
+
+    els.inputFullname.addEventListener("input", () => {
+      if (els.inputFullname.value.trim().length >= 3) {
+        els.nameError.classList.add("hidden");
+      }
+    });
+
+    els.btnResumeQuiz.addEventListener("click", () => {
+      els.modalWarning.classList.add("hidden");
+      state.isPausedByModal = false;
+      resumeTimer();
+    });
+
+    els.btnCopySummary.addEventListener("click", () => {
+      if (!state.finalResult) return;
+      const r = state.finalResult;
+      const scoreLine = CONFIG.SHOW_SCORE_IMMEDIATELY
+        ? `Natija: ${r.score}/${r.total} (${r.percentage}%)\n`
+        : "Natija: Tashkilotchi tomonidan eʼlon qilinadi\n";
+
+      const summary =
+        `📚 «Dunyoning ishlari» — Test xulosasi\n` +
+        `👤 Ishtirokchi: ${r.name}${r.username ? ` (${r.username})` : ""}\n` +
+        scoreLine +
+        `⏱ Vaqt: ${r.time_spent}\n` +
+        `🛡 Qoidabuzarlik: ${r.violations}/${CONFIG.MAX_VIOLATIONS}\n` +
+        `📌 Holat: ${r.status}\n` +
+        `📅 Sana: ${r.timestamp}`;
+
+      copyTextFallback(summary);
+    });
+
+    els.btnCloseApp.addEventListener("click", () => {
+      try {
+        if (tg && typeof tg.close === "function") {
+          tg.close();
+          return;
+        }
+      } catch (_) {}
+      showToast("Ilovani yopishingiz mumkin.");
+    });
+
+    els.btnDemoReset.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      showToast("Demo urinish tozalandi!");
+      showScreen("start");
+    });
+
+    /* =========================================================================
+       10. DASTLABKI YUKLANISH (INITIALIZATION)
+       ========================================================================= */
+    function initApp() {
+      els.ruleTimeLabel.textContent = `${CONFIG.TIME_PER_QUESTION} soniya`;
+
+      if (IS_DEMO) {
+        els.demoBadgeStart.classList.remove("hidden");
+      }
+
+      // Telegram foydalanuvchisi ma'lumotlarini avtomatik to'ldirish
+      if (tgUser) {
+        const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim();
+        if (fullName) {
+          els.inputFullname.value = fullName;
+          els.tgAvatarInitial.textContent = fullName.charAt(0).toUpperCase();
+          els.tgUserLabel.textContent = fullName;
+        }
+        els.tgUserSub.textContent = tgUser.username
+          ? `@${tgUser.username} • ID: ${tgUser.id}`
+          : `ID: ${tgUser.id}`;
+        els.tgUserBadge.classList.remove("hidden");
+      }
+
+      initAntiCheatGuards();
+
+      // Agar avval test topshirilgan bo'lsa, saqlangan natijani ko'rsatish
+      if (CONFIG.ONE_ATTEMPT_ONLY) {
+        try {
+          const savedRaw = localStorage.getItem(STORAGE_KEY);
+          if (savedRaw) {
+            const savedResult = JSON.parse(savedRaw);
+            state.finalResult = savedResult;
+            renderResultScreen(savedResult);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      showScreen("start");
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
