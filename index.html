@@ -1123,20 +1123,19 @@
        8. TESTNI YAKUNLASH VA NATIJALARNI YUBORISH
        ========================================================================= */
     function finishQuiz(statusText) {
-      pauseTimer();
-      els.modalWarning.classList.add("hidden");
-      state.isPausedByModal = false;
+  pauseTimer();
+  els.modalWarning.classList.add("hidden");
+  state.isPausedByModal = false;
 
-      const total = state.shuffledQuestions.length || QUESTIONS.length;
-      const elapsedSec = Math.max(1, Math.round((Date.now() - state.quizStartedAt) / 1000));
-      const percentage = Math.round((state.score / total) * 100);
+  const total = state.shuffledQuestions.length || QUESTIONS.length;
+  const elapsedSec = Math.max(1, Math.round((Date.now() - state.quizStartedAt) / 1000));
+  const percentage = Math.round((state.score / total) * 100);
 
-      const resultPayload = {
-        name: state.participantName,
-        const resultPayload = {
-  test_id: "hafta_2",
-  name: state.participantName,
-        telegram_id: tgUser?.id || "",
+  const resultPayload = {
+    test_id: "hafta_2",
+    name: state.participantName,
+    telegram_id: tgUser?.id || "",
+    
         username: tgUser?.username ? `@${tgUser.username}` : "",
         score: state.score,
         total: total,
