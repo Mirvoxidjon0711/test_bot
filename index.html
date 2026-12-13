@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nur borki soya bor — Onlayn Test</title>
+  <title>Sarviqomat dilbarim — Onlayn Test</title>
 
   <!-- Telegram Web App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -140,7 +140,7 @@
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
-          <span>Oʻtkir Hoshimov — «Nur borki soya bor»</span>
+          <span>Chingiz Aytmatov - Sarviqomat dilbarim»</span>
         </div>
 
         <h1 class="text-2xl font-extrabold tracking-tight leading-snug mb-1.5">
@@ -387,7 +387,7 @@
 
     <!-- Pastki mualliflik izohi -->
     <footer class="text-center text-xs tg-hint pt-6 pb-2">
-      Oʻtkir Hoshimov — «Nur borki soya bor» • Anti-Cheat Mini App
+      Chingiz Aytmatov - "Sarviqomat Dilbarim» • Anti-Cheat Mini App
     </footer>
   </main>
 
@@ -440,278 +440,279 @@
        2. 30 TA O'RTA DARAJADAGI SAVOLLAR BAZASI ("Dunyoning ishlari")
        Har bir obyektda: q (savol), correct (to'g'ri javob), distractors (3 ta chalg'ituvchi)
        ========================================================================= */
- const QUESTIONS = [
+const QUESTIONS = [
   {
-    q: "«Nur borki, soya bor» romanida kasalxonaga tushgan yosh yozuvchi va jurnalist Sherzod Samandarov nechanchi palataga joylashtiriladi?",
-    correct: "Ikki oʻrinli yettinchi palataga",
+    q: "Muqaddimada hikoya qiluvchi jurnalist Norindagi avtostansiyaga kelganida avtobus ketib boʻlganini biladi va keyingi mashinani taxminan qancha vaqt kutish kerakligini aytadi?",
+    correct: "Yana besh soatlar chamasi",
     distractors: [
-      "Bir oʻrinli toʻrtinchi palataga",
-      "Toʻrt oʻrinli oʻn toʻqqizinchi palataga",
-      "Uch oʻrinli ikkinchi palataga"
+      "Ikki yarim soatga yaqin",
+      "Sakkiz soatga yaqin",
+      "Bir kecha-kunduzga yaqin"
     ]
   },
   {
-    q: "Sherzod kasalxonaga tushishidan oldin adabiy jurnalda uning yangi qissasi haqida bosilgan kinoyali tanqidiy maqolani kim yozgan edi?",
-    correct: "Qissani bosilishidan oldin oʻqib maqtagan tanqidchi — fan kandidati",
+    q: "Muqaddimada Norindagi yoʻl chetidagi benzin kolonkasida uchragan yuk mashinasining kabina oynasiga xalqaro qatnov belgisi sifatida qanday raqam va yozuv tushirilgan edi?",
+    correct: "«511» «Sovet Ittifoqi»",
     distractors: [
-      "Sherzod ishlaydigan gazetaning bosh muharriri",
-      "Universitetdagi tarix kafedrasi mudiri Qilich Valiyev",
-      "Qishloqdagi keksa maktab oʻqituvchisi Azimjon aka"
+      "«308» «SSSR — Xitoy»",
+      "«714» «Frunze — Qoshgʻar»",
+      "«219» «Tyan-Shan»"
     ]
   },
   {
-    q: "Gazetada navbatchilik qilgan kunida Sherzodning aybi bilan qanday xato oʻtib ketadi va unga qanday jazo beriladi?",
-    correct: "130 foiz oʻrniga «0» tushib qolib 13 foiz deb bosiladi, qattiq hayfsan oladi",
+    q: "Ilyos oʻzining birinchi muhabbati — Asalni ilk bor koʻrganida, qizning oyogʻidagi rezina etiklarga qarab oʻzini hazilga burib, qanday soʻzlar bilan kuladi?",
+    correct: "«Shu oyoqlaringga tuflichalar boʻlsami!»",
     distractors: [
-      "Maqola muallifining familiyasi xato yoziladi, ishdan boʻshatiladi",
-      "Reja 103 foiz oʻrniga 300 foiz deb chiqadi, maoshidan jarima ushlanadi",
-      "Sana notoʻgʻri koʻrsatiladi, bir oylik taʼtilga chiqarib yuboriladi"
+      "«Qishloqning loʻyini yengib oʻtadigan botinkalar ekansiz!»",
+      "«Otamning katta etigini kiyib olganman deb oʻylama»",
+      "«Daryo kechishga shaylangan choʻpon qizga oʻxshaysan»"
     ]
   },
   {
-    q: "Kechasi yurak xuruji tutib behol boʻlib qolgan Sherzodga kim «Tez yordam» chaqirib beradi?",
-    correct: "Yon qoʻshnisi boʻlgan keksa rus kampir",
+    q: "Ilyos mashinasi bilan loyga botib qolganida, Asalning qanday gapidan soʻng unga nisbatan qoʻpolligidan hijolat tortib, hazil bilan «Chiroylimisan?» deb soʻraydi?",
+    correct: "«Men kampir emasman» deganidan keyin",
     distractors: [
-      "Doʻsti Abduvohidning onasi",
-      "Navbatchi hamshira Shoira",
-      "Uni uyiga olib kelgan taksi haydovchisi"
+      "«Mashinangizni itarib yuboraymi?» deganidan keyin",
+      "«Men bu yerdagi fermada ishlayman» deganidan keyin",
+      "«Sizga achinib toʻxtadim» deganidan keyin"
     ]
   },
   {
-    q: "Sherzodning palatasida bitta joy boʻshaganda, nima uchun ikki kundan beri yoʻlakdagi yigʻma karavotda yoʻtalib yotgan cholni darhol ichkariga olishmaydi?",
-    correct: "Joyni univermag direktori Sayfi Soqiyevich uchun asrab turishgani sababli",
+    q: "Asalning ota-onasi uni qanday sabab bilan uzoqdagi togʻdagi oʻrmon xoʻjaligida yashaydigan kuyovga unashtirib qoʻygan edilar?",
+    correct: "Avlodma-avlod qiz berishib, qiz olishib qarindosh-urugʻchilik aloqalarini saqlash anʼanasi tufayli",
     distractors: [
-      "Chol yuqumli kasallik bilan ogʻrigan va alohida xonada yotishi kerakligi uchun",
-      "Palatada taʼmirlash ishlari ketayotgani va boʻyoq hidi chiqayotgani uchun",
-      "Cholning oʻzi deraza yonida yotishni istamay, yoʻlakni tanlagani uchun"
+      "Kuyovning otasi oʻrmon xoʻjaligi boshligʻi va katta boy boʻlgani uchun",
+      "Asalning bobosi va kuyovning bobosi urush yillarida birga xizmat qilgani uchun",
+      "Kuyov oʻqimishli agronom boʻlib, ovuldagi yerlarni sugʻorishga yordam bergani uchun"
     ]
   },
   {
-    q: "Sayfi Soqiyevich palataga kirib kelganda hamxonasi Sherzodga dastlab qanday munosabatda boʻladi va uning kimligi maʼlum boʻladi?",
-    correct: "Dimogʻdorlik bilan zoʻrgʻa alik oladi; u univermag direktori edi",
+    q: "Avtobaza dispetcheri Xadicha garajdagi suhbatdan soʻng Ilyosni dispetcherxonaga chaqirib, ertasiga qaysi kolxozga yoʻllanma beradi?",
+    correct: "Asal yashaydigan va ishlaydigan oʻsha kolxozga",
     distractors: [
-      "Quvonch bilan quchoqlashib koʻrishadi; u yirik zavod muhandisi edi",
-      "Qoʻrqib palatadan chiqib ketadi; u maktab direktori edi",
-      "Uni tanib qolib uzr soʻraydi; u nashriyot boshligʻi edi"
+      "Koʻl boʻyidagi baliqchilik arteliga",
+      "Daryo boʻyidagi qurilish uchastkasiga",
+      "Chegara yaqinidagi harbiy qism omboriga"
     ]
   },
   {
-    q: "Koʻrikka kirgan professor Rauf Abdullayevich Sherzodga qanday tashxis qoʻyilganini va uning qaysi hikoyasini oʻqiganini aytadi?",
-    correct: "Stenokardiya; «Operatsiya» hikoyasini oʻqiganini aytadi",
+    q: "Ilyos Asalni olib qochib, kechasi Issiqkoʻl sohilida toʻxtaganlarida, kabina radiopriyomnikidan qanday asar translyatsiyasi eshitilib turadi?",
+    correct: "Teatrdan olib eshitirilayotgan «Choʻlpon» baleti",
     distractors: [
-      "Gipertoniya; «Quyosh barchaga baravar» qissasini oʻqiganini aytadi",
-      "Oshqozon yarasi; «Toshkent» nomli maqolasini oʻqiganini aytadi",
-      "Zotiljam; «Shifokor qasami» ocherkini oʻqiganini aytadi"
+      "Qirgʻiz xalq dostonlari asosidagi radioopera",
+      "Fargʻona vodiysi xalq ashulalari konserti",
+      "Toshkent radiosidan berilayotgan simfonik kecha"
     ]
   },
   {
-    q: "Professor Rauf Abdullayevich tibbiyot sohasiga kirishni orzu qilgan yoshlar haqida qanday fikr bildiradi?",
-    correct: "Ular avval bir-ikki yil kasalxonada ishlab, amaliyot koʻrishi kerak",
+    q: "Ilyos va Asal birga yoʻlga chiqqanlarida, yoʻlda ularni birinchi boʻlib toʻxtatib, oq fotiha bergan va Asalga koʻrmana pul uzatgan keksa oqsoqol shofyor kim edi?",
+    correct: "Oʻrmat aka",
     distractors: [
-      "Ular chet elda kamida besh yil malaka oshirib kelishi shart",
-      "Tibbiyot institutiga faqat shifokorlar sulolasi farzandlari olinishi kerak",
-      "Talabalar birinchi kursdanoq mustaqil jarrohlik amaliyoti oʻtkazishi lozim"
+      "Boytemir Qulov",
+      "Ivan Stepanovich",
+      "Omonjoʻlov"
     ]
   },
   {
-    q: "8-mart bayrami arafasida Sayfi Soqiyevichning xotini kasalxonaga kelganda, qorovulga qancha pul berib kirganini va «ishi bitishi uchun» nimalar olib kelganini aytadi?",
-    correct: "Qorovulga bir soʻm beradi; ikki kiyimlik atlas va tilla uzuk olib keladi",
+    q: "Ilyos va Asalning mashinasini yoʻlda uchratgan eng yaqin doʻsti Alibek Jonturin yoʻllanmaga yirik harflar bilan nima deb yozib qoʻyadi?",
+    correct: "«Toʻy safari, № 167!»",
     distractors: [
-      "Qorovulga oʻn soʻm beradi; bir savat meva va billur vaza olib keladi",
-      "Qorovulga chipta koʻrsatadi; ikki quti shokolad va choynak-piyola olib keladi",
-      "Qorovulga pul bermaydi; faqat bir kastryulka manti va non olib keladi"
+      "«Baxtli safar, № 42!»",
+      "«Muhabbat yoʻllanmasi, № 108!»",
+      "«Issiqkoʻl — Tyan-Shan nikoh reyisi, № 99!»"
     ]
   },
   {
-    q: "Yoʻlakdan 19-palataga olingan keksa bemor chol bilan oshxonada nonushta paytida qanday fojeali voqea yuz beradi?",
-    correct: "Sherzod bilan nonushta qilib oʻtirgan joyida toʻsatdan jon beradi",
+    q: "Ilyos va Asal koʻchib oʻtgan, Alibek oʻzi va xotini yashab turgan dovondagi uy necha xona va qanday tuzilishga ega edi?",
+    correct: "Ikki xona va bir dahliz",
     distractors: [
-      "Issiq choyni toʻkib yuborib, qoʻlini qattiq kuydirib oladi",
-      "Oshxonadagi ovqatdan norozi boʻlib, bosh shifokor bilan janjallashadi",
-      "Kasalxonadan ruxsatsiz chiqib ketib, koʻchada adashib qoladi"
+      "Bir katta xona, oshxona va ayvon",
+      "Uch xona va kichik yertoʻla",
+      "Ikki xona, dahliz va alohida oʻchoqxona"
     ]
   },
   {
-    q: "8-mart kuni yomgʻir yogʻib turishiga qaramay, Sherzod kasalxona tashqarisidagi bozorcha oldidan nima sotib oladi va kimga beradi?",
-    correct: "Ikki bogʻ binafsha olib, birini hamshira Shoiraga, ikkinchisini Doktor opaga beradi",
+    q: "Ilyos va Asalning oʻgʻli Samad tugʻilganida, Ilyos Doʻlan dovoni tepasiga chiqib, dara yoqasida qanday soʻzlarni ovozini boricha qichqiradi?",
+    correct: "«E-y, togʻlar! Men oʻgʻil koʻrdim!»",
     distractors: [
-      "Bir savat qizil olma olib, palatadoshi Sayfi Soqiyevichga beradi",
-      "Guldasta sotib olib, koʻrgani kelgan Farida bilan onasiga beradi",
-      "Bir quti shirinlik olib, oshxona oshpazi Masha xolaga beradi"
+      "«Eshit, Issiqkoʻl! Mening oʻgʻlim tugʻildi!»",
+      "«Qaranglar, Tyan-Shan! Endi men otaman!»",
+      "«Baland choʻqqilar! Samad dunyoga keldi!»"
     ]
   },
   {
-    q: "Kasalxonaga Sherzodni koʻrgani kelgan eng yaqin doʻsti Abduvohid tahririyatga qanday xat kelganini aytadi?",
-    correct: "Sherzodning qishlogʻidan felyetonbop shikoyat xati kelganini",
+    q: "Kech kuzda Doʻlan dovonida motori ishlamay qolgan «GAZ-51» mashinasini shatakka olishga rozilik bergan yoʻl tuzatuvchi usta kim edi?",
+    correct: "Boytemir",
     distractors: [
-      "Sherzodning yangi romani davlat mukofotiga tavsiya etilganini",
-      "Bosh muharrir Sherzodni boʻlim mudirligidan boʻshatganini",
-      "Moskvadagi jurnal Sherzodning hikoyalarini tarjima qilayotganini"
+      "Kamol",
+      "Ismoil",
+      "Volodka Shiryayev"
     ]
   },
   {
-    q: "Tunda hamshira Shoira Sherzodni yordam bahonasida boshqa xonaga boshlab borganda, unga nima uchun minnatdorlik bildiradi?",
-    correct: "Hech kim unga ilgari binafsha sovgʻa qilmagani va Sherzodning eʼtibori uchun",
+    q: "Ilyos «GAZ-51» mashinasini yuk bilan shatakka olib, Doʻlan dovonidan yoʻl tuzatish uchastkasigacha tortib borganida, qarshisidan kimning yuk mashinasi tushib kelayotgan edi?",
+    correct: "Jontoyning",
     distractors: [
-      "Tungi navbatchilikda bemorlarga dori tarqatishga yordamlashgani uchun",
-      "Sayfi Soqiyevichning ustidan bosh shifokorga shikoyat yozmagani uchun",
-      "Gazetada hamshiralar mehnati haqida maqola chop etgani uchun"
+      "Alibekning",
+      "Ermakning",
+      "Omonjoʻlovning"
     ]
   },
   {
-    q: "Sayfi Soqiyevichning yolgʻiz oʻgʻli Sirojiddin maktabni bitirgach oʻzi qaysi institutga kirmoqchi edi va otasi uni qayerga oʻqishga kiritadi?",
-    correct: "Oʻzi fizkultura institutiga kirmoqchi edi, otasi tarix fakultetiga kiritadi",
+    q: "Sinszyandagi qurilayotgan qishloq xoʻjalik mashinalari zavodiga asbob-uskunalarni tezkor yetkazish masalasi muhokama qilingan yigʻilishda avtobaza boshligʻi kim edi?",
+    correct: "Omonjoʻlov",
     distractors: [
-      "Oʻzi tibbiyot institutiga kirmoqchi edi, otasi savdo institutiga kiritadi",
-      "Oʻzi politexnika institutiga kirmoqchi edi, otasi yuridik fakultetga kiritadi",
-      "Oʻzi teatr institutiga kirmoqchi edi, otasi jurnalistika fakultetiga kiritadi"
+      "Alibek Jonturin",
+      "Husainov",
+      "Ivan Stepanovich"
     ]
   },
   {
-    q: "Sirojiddin universitetda oʻqib yurganida kursdoshi Elmiraga nega qattiq turib olib uylanadi va keyinchalik munosabatlari qanday oʻzgaradi?",
-    correct: "Elmira uni pisand qilmagani uchun gʻururi qoʻzib uylanadi, toʻydan keyin esa koʻngli soviydi",
+    q: "Yigʻilishda Ilyos mashinalarga pritsep ulash taklifini aytganida, avval uning yoqasidan ushlab «Qani, “uff” de-chi!» deb tekshirgan kim edi?",
+    correct: "Soʻloqmondek bir yigit",
     distractors: [
-      "Elmiraning otasi katta amaldor boʻlgani uchun uylanadi, keyin ajrashib ketishadi",
-      "Ota-onasi majburlab uylantiradi, lekin yillar oʻtib uni qattiq sevib qoladi",
-      "Aspiranturaga kirishda yordam bergani uchun uylanadi, keyin chet elga ketishadi"
+      "Jontoy",
+      "Keksaroq oqsoqol shofyor",
+      "Volodka Shiryayev"
     ]
   },
   {
-    q: "Sirojiddin qabul imtihonida «Qora chigirtka» deb atagan ozgʻin abituriyent qizga barcha savollarga toʻgʻri javob bersa ham nega «ikki» baho qoʻyadi?",
-    correct: "Domlaning tanishlarini oʻtkazish va qizning oʻziga ishonib tik gapirganidan gʻashi kelgani uchun",
+    q: "Yigʻilishda shofyorlar bahslashayotganida, oʻttizinchi yillarda «polutorka» mashinada dovonni birinchi boʻlib ochgan shaxs sifatida kimning nomi tilga olinadi?",
+    correct: "Ivan Stepanovichning",
     distractors: [
-      "Qiz tarixiy sanalarni adashtirib, birorta ham savolga javob bera olmagani uchun",
-      "Qiz imtihon paytida boshqa abituriyentdan koʻchirayotganini sezib qolgani uchun",
-      "Qiz hujjatlarini kechikib topshirgani va roʻyxatda familiyasi boʻlmagani uchun"
+      "Nikolay Petrovichning",
+      "Semyon Vasilyevichning",
+      "Grigoriy Ivanovichning"
     ]
   },
   {
-    q: "Apellyatsiya komissiyasi raisi Qilich Valiyev qayta imtihondan soʻng Sirojiddinni yolgʻiz olib qolib, uning kinoyali gapiga qanday javob qaytaradi?",
-    correct: "Sirojiddinga tarsaki tushirib, uni imtihon komissiyasidan chetlashtirishadi",
+    q: "Ilyos oʻgʻirlagan yashil rangli temir pritsepning davlat raqami qanday edi?",
+    correct: "«02 38»",
     distractors: [
-      "Sirojiddinning gapiga kulib qoʻyadi va bahoni oʻzgartirmay qoldiradi",
-      "Kafedra mudiri Domlaga qoʻngʻiroq qilib, Sirojiddinni maqtaydi",
-      "Abituriyent qizga oʻzi qoʻshimcha savol berib, uning bahosini pasaytiradi"
+      "«04 72»",
+      "«19 56»",
+      "«08 14»"
     ]
   },
   {
-    q: "Kechasi soat toʻrtlarda yurak ogʻrigʻidan uygʻonib ketgan Sherzod kasalxona hovlisiga chiqqanida qanday manzaraga guvoh boʻladi?",
-    correct: "Oʻrik daraxti qiygʻos gullagani va oydin osmonda turnalar uchib oʻtayotganiga",
+    q: "Ilyos dovonda agʻdarilib ariqqa tushib qolgan pritsepni tashlab, avtobazaga qaytganida, koridorda devoriy gazeta «Chaqmoq» sahifasidagi plakatda qanday yozuv va rasm bor edi?",
+    correct: "«Uyat senга!» yozuvi ostida togʻ orasida qoldirib ketilgan pritsep tasviri",
     distractors: [
-      "Kuchli qor boʻroni boshlanib, hovlidagi daraxt shoxlari sinib tushganiga",
-      "Sirojiddin mashinasida kasalxonaga yashirincha mehmon olib kelganiga",
-      "Kasalxona bogʻida yongʻin chiqib, bemorlar hovliga yugurib chiqqaniga"
+      "«Pritsep qahramoni!» yozuvi ostida sinib yotgan gʻildirak tasviri",
+      "«Intizom buzuvchisiga sharmandalik!» yozuvi ostida boʻsh kuzov tasviri",
+      "«Dovon sinovi!» yozuvi ostida daryo boʻyidagi mashina tasviri"
     ]
   },
   {
-    q: "Sherzod bilan Faridaning talabalikdagi sevgisi nima sababdan barbod boʻladi?",
-    correct: "Faridaning onasi ichkuyov talab qilgani, Sherzod esa oʻz oilasi va erkinligidan kecha olmagani uchun",
+    q: "Pritsep voqeasidan keyin avtobazada Ilyosni butunlay remontga joʻnatishmoqchi boʻlganlarida, shofyorlar uning yonini olib, uni vaqtincha qanday ishlarga oʻtkazadilar?",
+    correct: "Ichki reyslarga",
     distractors: [
-      "Sherzod oʻqishni tashlab, uzoq chet el safariga ketib qolgani uchun",
-      "Faridaning otasi qizini boshqa shaharga koʻchirib olib ketgani uchun",
-      "Sherzod Faridaning eng yaqin dugonasiga uylanishga qaror qilgani uchun"
+      "Faqat ovulga gʻalla tashishga",
+      "Koʻmir ombori ichida yuk tashishga",
+      "Kunduzgi xoʻjalik yumushlariga"
     ]
   },
   {
-    q: "Bozor darvozasi oldida dengiz choʻchqasi bilan fol ochayotgan odamning qutichasidan Sherzodga ikki marta qanday yozuvli qogʻoz chiqadi?",
-    correct: "«Sen xiyonatga duch kelasan!»",
+    q: "Ilyos pritsep voqeasidan keyin kechasi suv transporti boshqarmasi choyxonasida aroq ichib oʻtirganida, uning yoniga kelib birga ichgan shaxs kim edi?",
+    correct: "Xadicha",
     distractors: [
-      "«Yaqinda uzoq safarga otlanasan!»",
-      "«Katta boylik va martabaga erishasan!»",
-      "«Eski doʻsting bilan qayta topishasan!»"
+      "Alibek",
+      "Jontoy",
+      "Ermak"
     ]
   },
   {
-    q: "Kasalxonada Sayfi Soqiyevichni koʻrishga kelgan «shef» (Gortorg mudiri) uni «mesh jonivor» deb haqorat qilsa ham, Sayfi Soqiyevich nega unga laganbardorlik qiladi?",
-    correct: "«Bu dunyoda yo zaring boʻlsin, yo zoʻring» deb, amaldor bilan murosa qilmasa ishdan ketishidan qoʻrqadi",
+    q: "Alibekkeyinchalik pritsep bilan Doʻlan dovonidan muvaffaqiyatli oʻtganida, mashina gʻildiraklariga nima oʻrab bogʻlagan va pritsepga qanday тормоз oʻrnatgan edi?",
+    correct: "Oldingi gʻildiraklarga zanjirlar oʻrab, kompressor ulangan pnevmatik тормоз oʻrnatgan edi",
     distractors: [
-      "«Shef» uning yaqin qarindoshi va bolalikdagi qadrdon doʻsti boʻlgani uchun",
-      "Qattiq hayajonlansa yurak xuruji tutib qolishidan shifokorlar qaytargani uchun",
-      "Ertasiga «shef»ning oʻrniga oʻzi Gortorg mudiri boʻlishi aniq boʻlib turgani uchun"
+      "Orqa gʻildiraklarga poʻlat simlar oʻrab, qoʻl tormozini kuchaytirgan edi",
+      "Barcha gʻildiraklarga rezina qoplamalar kiygizib, gidravlik tormoz oʻrnatgan edi",
+      "Faqat pritsep gʻildiraklariga zanjir solib, mexanik tormoz qoʻygan edi"
     ]
   },
   {
-    q: "Sayfi Soqiyevich yangi kelgan «shef»ining haftalik reviziyalarini toʻxtatish uchun qanday yoʻl tutganini Sherzodga aytib beradi?",
-    correct: "Kurortga ketayotganida aeroportga chiqib, papkasiga bir pachka pul solib qoʻyadi",
+    q: "Ilyos Xadicha bilan Fрунзеdan chiqib, Anorxoy dashti yaylovlarini oʻzlashtirish ekspeditsiyasida qancha vaqtdan ortiqroq ishlaganini aytadi?",
+    correct: "Uch yildan ortiqroq vaqt",
     distractors: [
-      "Uning oʻgʻlini universitetning tarix fakultetiga imtihonsiz kiritib beradi",
-      "Univermag omboridagi barcha kamomadlarni oʻz hisobidan yopib beradi",
-      "Unga poyga otini va dala hovlisining kalitini sovgʻa qiladi"
+      "Bir yilu toʻrt oy",
+      "Ikki yilga yaqin",
+      "Besh yilga yaqin"
     ]
   },
   {
-    q: "Sherzod kasalxonadan chiqayotganida kim uning shimini hafsala bilan dazmollab, choʻntagiga atir sepilgan roʻmolchasini solib qoʻygan edi?",
-    correct: "Hamshira Shoira",
+    q: "Ilyos Anorxoydan qaytgach, ovulda Asalning uyiga borganida, eshikdan chiqqan kichkina qizcha (Asalga oʻxshash qizcha) onasi va otasi qayerdaligini aytadi?",
+    correct: "Onasi lesxozga mehmonga ketgani, otasi esa traktorlarga suv tashiyotganini",
     distractors: [
-      "Doʻsti Abduvohidning xotini",
-      "Davolovchi shifokor Doktor opa",
-      "Sobiq sevgilisi Farida"
+      "Onasi shaharga shifokorga ketgani, otasi esa fermada navbatchilik qilayotganini",
+      "Onasi qoʻshni ovulga toʻyga ketgani, otasi esa oʻrmonda oʻtin tayyorlayotganini",
+      "Onasi bozorga ketgani, otasi esa molxona tomoni taʼmirlayotganini"
     ]
   },
   {
-    q: "Teatr repetitsiyasida rejissyor aktrisa Zuhradan qanday ijroni talab qiladi va Sherzod bunga qanday fikr bildiradi?",
-    correct: "Rejissyor baqirib faryod chekishni talab qiladi; Sherzod esa bunday paytda odam karaxt boʻlib qolishini aytadi",
+    q: "Ilyos ovuldan qaytayotganida uni mashinasiga olib ketgan, armiyada uning qoʻlida stajirovka oʻtagan polkdosh ukasi kim edi?",
+    correct: "Ermak",
     distractors: [
-      "Rejissyor sahnada kulishni talab qiladi; Sherzod esa tomoshabin bunga ishonmasligini aytadi",
-      "Rejissyor matnni qisqartirishni talab qiladi; Sherzod esa asarni oʻzgartirish mumkin emasligini aytadi",
-      "Rejissyor sahnada chekmaslikni talab qiladi; Sherzod esa bu detal juda muhimligini aytadi"
+      "Kamol",
+      "Volodka Shiryayev",
+      "Alibek"
     ]
   },
   {
-    q: "Telestudiyaga olib borib qoʻyish bahonasida Zuhrani mashinasiga oʻtqazgan Sirojiddin uni shahar tashqarisiga olib ketayotganda Zuhra qanday yoʻl tutadi?",
-    correct: "Ruldan ushlab mashinani toʻxtatadi, telestudiyaga obortiradi va «kira puli» tashlab tushib ketadi",
+    q: "Ermakning aytishicha, avtobaza sobiq boshligʻi Omonjoʻlov va doʻsti Alibek Jonturin keyinchalik qayerlarda ishlashayotgan edi?",
+    correct: "Omonjoʻlov ministrlikka koʻtarilgan, Alibek esa Pomirdagi avtobazada bosh mexanik boʻlib ishlayotgan edi",
     distractors: [
-      "Mashina yurib ketayotganida eshikni ochib, yoʻl chetidagi ariqqa sakrab tushadi",
-      "Sirojiddinning taklifiga rozi boʻlib, Qozogʻiston dashtlariga sayrga ketadi",
-      "Yaqin atrofdagi militsiya xodimini chaqirib, Sirojiddinning mashinasini jarima maydonchasiga yuboradi"
+      "Omonjoʻlov Frunzedagi transport trestiga oʻtgan, Alibek esa Oʻshda avtobaza boshligʻi boʻlgan edi",
+      "Omonjoʻlov nafaqaga chiqqan, Alibek esa Toshkentda yoʻl institutida oʻqiyotgan edi",
+      "Omonjoʻlov Norin viloyat ijroqoʻmiga oʻtgan, Alibek esa Issiqkoʻlda paroxod kapitaniga aylangan edi"
     ]
   },
   {
-    q: "Sirojiddin ilmiy rahbari (Domla)ning uyiga dissertatsiya himoyasini tezlashtirish ilinjida borganida, Domla undan nimalarni talab qiladi?",
-    correct: "Uyi uchun yana hashar uyushtirishni va Truskavetskka ikkita putyovka topib berishni",
+    q: "Ilyos mast holda Doʻlan dovonida avariyaga uchragan kechada, mashinani yoʻldan chetga chiqarib qoʻyishni Boytemir kimdan iltimos qiladi?",
+    correct: "Hamrohi Kamoldan",
     distractors: [
-      "Dissertatsiyaning barcha boblarini qayta yozib, chet tiliga tarjima qilishni",
-      "Kafedra mudiri Qilich Valiyevning ustidan vazirlikka shikoyat xati uyushtirishni",
-      "Universitet kutubxonasiga noyob tarixiy kitoblar sotib olib berishni"
+      "Yonidagi yoʻlovchi shofyordan",
+      "Yoʻl ustidagi soqchi ishchidan",
+      "Ovuldan kelgan traktorchi yigitdan"
     ]
   },
   {
-    q: "Tahririyatga Fargʻonaning Tiniqsoy qishlogʻidan kelgan shikoyat xatini kim yozgan edi va unda qanday adolatsizlik haqida soʻz boradi?",
-    correct: "Ustoz Azimjon Ergashev; rais 4-sinf bolalarini koʻrak terishga chiqargani va bunga qarshi chiqqan muallimni tazyiqqa olgani haqida",
+    q: "Boytemirning uyida yaralangan Ilyosning oldiga kelgan oʻgʻli Samad unga qanday buyumini berishga vaʼda qiladi?",
+    correct: "Oʻzining oshiqlarini",
     distractors: [
-      "Kolxoz hisobchisi; rais bogʻdagi mevalarni noqonuniy sotib, ishchilarga maosh bermayotgani haqida",
-      "Sherzodning onasi; qishloq maktabi binosi qulab tushgani va bolalar oʻqiy olmayotgani haqida",
-      "Tuman shifoxonasi vrachi; dalada ishlagan bolalarga dori-darmon yetishmayotgani haqida"
+      "Yogʻoch qilichini",
+      "Oʻyinchoq mashinasini",
+      "Arxar shoxidan yasalgan hushtagini"
     ]
   },
   {
-    q: "Sherzod qishlogʻidagi eski maktab yonida turgan singan charxpalakni kimlarga oʻxshatadi?",
-    correct: "Oʻquvchilarni kamolga yetkazib, yoʻlga solib yuboradigan beminnat oʻqituvchilarga",
+    q: "Jurnalist Doʻlan dovoniga borganida, yoʻlda tosh aralash yer koʻchib, yoʻl chekkasidagi beton ustunchalarni jarlikka olib tushgan joy qanday vosita yordamida qayta tiklanayotgan edi?",
+    correct: "Taxta qoliplar yordamida",
     distractors: [
-      "Umr boʻyi tinim bilmay mehnat qiladigan keksa dehqonlarga",
-      "Urushdan yarador boʻlib qaytgan frontchi otalarga",
-      "Oʻz manfaatini koʻzlab, boshqalarni oyoqosti qiladigan amaldorlarga"
+      "Temir panjaralar va qum qoplari yordamida",
+      "Beton plitalar va kran yordamida",
+      "Shagʻal toʻshab, katok bilan bosish yordamida"
     ]
   },
   {
-    q: "Sayfi Soqiyevich kasalxonadan chiqqan kuni oʻtkazilgan bazmga «fabrikant» qanday kutilmagan sovgʻa olib keladi?",
-    correct: "«Oqtosh» laqabli zotdor oq tulporni",
+    q: "Boytemir oʻz hikoyasida aytishicha, Pomir yoʻl qurilishida ishlagan kezlarida unga yoʻl ishlari kurslariga borib oʻqishni maslahat bergan muhandis kim edi?",
+    correct: "Husainov",
     distractors: [
-      "Yangi rusumdagi qora «Volga» avtomobilini",
-      "Qimmatbaho antikvar soat va tilla xanjarni",
-      "Buxorodan keltirilgan ikkita katta ipak gilamni"
+      "Omonjoʻlov",
+      "Shiryayev",
+      "Karimov"
     ]
   },
   {
-    q: "Sayfi Soqiyevichning uyidagi ziyofat oxirida qaynona-kelin oʻrtasidagi katta janjalga nima bahona boʻladi?",
-    correct: "Toʻrtta tilla qoshiq yoʻqolib, qaynona Elmira ukasidan shubhalangani sababli katta janjal chiqadi",
+    q: "Boytemir 1945-yil bahorida urushdan qaytib, Pomir yoʻlidagi uyiga yugurib borganida, xotinining soʻnggi xatida nima haqida yozilganini eslaydi?",
+    correct: "Juda qalin qor tushgani, soʻngra kutilmaganda yomgʻir yogʻa boshlaganini",
     distractors: [
-      "Yomgʻirda billur qadahlar singani uchun Sayfi Soqiyevich kelinini uydan haydab chiqaradi",
-      "Sirojiddin boshqa qizga uylanishini aytgani uchun Elmira bolalarini olib ketib qoladi",
-      "Mehmonlardan biri qimmatbaho uzukni oʻgʻirlagani uchun militsiya chaqirishadi"
+      "Qishloqda qattiq zilzila boʻlgani va koʻprik buzilganini",
+      "Bahorda kuchli sel kelib, yoʻl boʻyidagi daraxtlarni yuvib ketganini",
+      "Dovonda qattiq doʻl yogʻib, ekinzorlarni nobud qilganini"
     ]
   }
 ];
+
     /* =========================================================================
        3. TELEGRAM WEB APP VA ILOVA HOLATI (STATE)
        ========================================================================= */
@@ -733,7 +734,7 @@
     }
 
     const tgUser = tg?.initDataUnsafe?.user || null;
-    const STORAGE_KEY = `nur_borki_soya_bor_v2_${tgUser?.id || "guest"}`;
+    const STORAGE_KEY = `sarviqomat_dilbarim_v2_${tgUser?.id || "guest"}`;
     const state = {
       phase: "start",           // "start" | "quiz" | "result"
       participantName: "",
@@ -1280,7 +1281,7 @@
         : "Natija: Tashkilotchi tomonidan eʼlon qilinadi\n";
 
       const summary =
-        `📚 «Nur borki, soya bor» — Test xulosasi\n` +
+        `📚 «Sarviqomat dilbarim» — Test xulosasi\n` +
         `👤 Ishtirokchi: ${r.name}${r.username ? ` (${r.username})` : ""}\n` +
         scoreLine +
         `⏱ Vaqt: ${r.time_spent}\n` +
