@@ -454,8 +454,8 @@ const QUESTIONS = [
     q: "Zaytun yogʻi fabrikasidagi qaysi holat Yusufning koʻnglini gʻash qiladi?",
     correct: "Zaytun yogʻiga paxta yogʻi qoʻshilishi",
     distractors: [
-      "Ishchilarning kechikib kelishi",
-      "Uskunalarning tez-tez buzilishi",
+      "Zaytun yog'i odatdagidan qimmat sotilganligi",
+      "Zaytun yog'iga suv qo'shilishi",
       "Soligʻning oshirib yuborilishi"
     ]
   },
@@ -469,20 +469,20 @@ const QUESTIONS = [
     ]
   },
   {
-    q: "Hammolchilik paytida Yusufning ushbu kasbdan voz kechishiga qaysi voqea turtki beradi?",
-    correct: "Aroq va sigareta tashishni rad etganida mojaro chiqqani",
+    q: "Hammolchilik paytida Yusufning ushbu kasbdan voz kechishiga nima sabab bo'ladi?",
+    correct: "Aroq va sigareta tashishni rad etgani",
     distractors: [
-      "Ogʻir yuk koʻtarib belini lat yegani",
-      "Portda navbat yetmagani",
-      "Hujjatlari yoʻqolib qolgani"
+      "Haromdan kelgan pulni xizmati uchun bergani",
+      "Og'ir yuk tashib beli lat yegani",
+      "Aravaga to'lanadigan summa qimmat bo'lganligi"
     ]
   },
   {
     q: "Shukri Gurbuzning mato doʻkonida Yusufning ishdan ketishiga qaysi ikki holat sabab boʻladi?",
     correct: "Chegirimali molni qimmat sotish va narx oshishini kutib tovarni omborda saqlash",
     distractors: [
-      "Doʻkonning yopilishi va qarzga kirishi",
-      "Xaridorlarning kamayishi va soliq tekshiruvi",
+      "Chegirimali molni qimmat sotish va qarzga kirishi",
+      "Xaridorlarning kamayishi va chegirimali molni qimmat sotish",
       "Sotuvchilarning ish tashlashi va oʻgʻrilik"
     ]
   },
@@ -506,11 +506,11 @@ const QUESTIONS = [
   },
   {
     q: "Lolalida topib olingan hamyonni politsiyaga topshirgach, Murod hoji Yusufga bermoqchi boʻlgan besh yuz lirani u nima uchun rad etadi?",
-    correct: "Peshana teri bilan topilmagani va evazini Allohdan kutgani uchun",
+    correct: "Peshana teri bilan topilmagani uchun",
     distractors: [
       "Summa juda kam boʻlgani uchun",
       "Politsiya ruxsat bermagani uchun",
-      "Qishloqqa qaytishni xohlamagani uchun"
+      "U summa halol bo'lmagani uchun"
     ]
   },
   {
@@ -524,28 +524,28 @@ const QUESTIONS = [
   },
   {
     q: "Yusufning birinchi oʻgʻli Abdulkarim tugʻilganida, otasining qaysi vasiyatini uning qalbiga singdirishni orzu qiladi?",
-    correct: "Boriga sabr qilish, yolgʻondan qochish va haromdan yiroq turishni",
+    correct: "Boriga sabr qilish va haromdan yiroq turishni",
     distractors: [
-      "Katta savdo imperiyasi qurishni",
-      "Chet elda mansab egallashni",
-      "Faqat shahar hayotida yashashni"
+      "Katta savdoda hech qachon yolg'on aralashtirmaslikni",
+      "Chet elda hech kimga ishonmaslikni",
+      "Faqat shahar biroz bergan narsani yemaslikni"
     ]
   },
   {
     q: "Murod hoji fermasida yoz mavsumida Yusufning koʻnglini gʻash qilgan holat nima edi?",
     correct: "Kayfu safo qilayotganlarga ferma mahsulotlari sotilishi",
     distractors: [
-      "Sutning vaqtida sovitilmasligi",
-      "Yaylovlarning qisqarib ketishi",
+      "Sutning 10%iga suv aralashtib sotilishi",
+      "Yaylovlarda sigirlar kamayib ketishi",
       "Ishchilarning kamayib qolishi"
     ]
   },
   {
     q: "Atifbey fermadagi hayvonlarda koʻzmunchoq yoʻqligiga hayron boʻlganda, Yusuf nima deb javob beradi?",
-    correct: "Koʻz tegishiga ishonamiz, ammo koʻzmunchoq kabi irimlarga ishonmaymiz",
+    correct: "Koʻzmunchoq kabi irimlarga ishonmaymiz",
     distractors: [
       "Koʻzmunchoqlar oʻgʻirlab ketilgan",
-      "Ularni veterinariya taqiqlagan",
+      "Ko'zmunchoqlar molxonaga ilingan shuning uchun mollarga taqish shart emas",
       "Faqat naslli mollarga taqiladi"
     ]
   },
@@ -554,8 +554,8 @@ const QUESTIONS = [
     correct: "Karim ismi faqat Allohga xos, banda Abdulkarim boʻladi",
     distractors: [
       "Bu ism faqat qizlarga beriladi",
-      "Bola hali choʻqintirilmagan",
-      "Uning familiyasi boshqacha"
+      "Bu ism bu bolaga mos emas ekan",
+      "Bolalarni toychoq deb erkalanmaydi"
     ]
   },
   {
@@ -569,7 +569,7 @@ const QUESTIONS = [
   },
   {
     q: "Abdulkarim vafot etgandan soʻng, yoʻlda jarohotlangan holda topilgan bola kim edi?",
-    correct: "Atifbeyning oʻgʻli Karim (Abdulkarim)",
+    correct: "Atifbeyning oʻgʻli ",
     distractors: [
       "Ibishning jiyani",
       "Yunusning ukasi",
@@ -582,7 +582,7 @@ const QUESTIONS = [
     distractors: [
       "Oilaning moliyaviy ahvoli ogʻirligi sababli",
       "Bolaning oʻzi qaytishni istamagani uchun",
-      "Shifokorlar koʻchirishni taqiqlagani uchun"
+      "Bolani ota onasi ko'chaga tashlab ketganligi uchun"
     ]
   },
   {
@@ -598,7 +598,7 @@ const QUESTIONS = [
     q: "Atifbey va Nazifa Karim yoʻqolganidan bir yil oʻtib tugʻilgan oʻgʻliga qanday ism qoʻyishadi?",
     correct: "Tayfur",
     distractors: [
-      "Kaan",
+      "Abdulkarim",
       "Emre",
       "Selim"
     ]
@@ -617,8 +617,8 @@ const QUESTIONS = [
     correct: "Mehmet Zaki toʻlaydi, Abdulkarim qaytgach fabrikada ishlab uzadi",
     distractors: [
       "Davlat stipendiyasi hisobidan",
-      "Fermani sotish yoʻli bilan",
-      "Toʻliq xayriya jamgʻarmasidan"
+      "Mehmet Zaki to'lab beradi Yusuf Molxonani sotib pul beradi",
+      "Mehmet Zaki Xayriya jamg'armaga olib boradi va shu yerdan oladi"
     ]
   },
   {
@@ -635,7 +635,7 @@ const QUESTIONS = [
     correct: "Adolat qila olish",
     distractors: [
       "Moddiy boylikning ortiqligi",
-      "Bir shaharda yashamaslik",
+      "Barcha xotinlar roziligi",
       "Oila oqsoqollarining roziligi"
     ]
   },
@@ -652,14 +652,14 @@ const QUESTIONS = [
     q: "Tayfur Angliyadagi muloqotda «Turkiya dunyoviy davlat» deganida, mister Jeyms unga nimani tushuntiradi?",
     correct: "Shariat — qonun va ibodat tamoyillari; dunyoviylik xalqni dindan uzoqlashtirmaydi",
     distractors: [
-      "Dunyoviy davlatda din rasman taqiqlanadi",
-      "Shariat faqat qishloq joylarda qoʻllanadi",
-      "Dunyoviylik faqat iqtisodiy atama"
+      "Dunyoviy davlatda din rasman taqiqlanmaydi",
+      "Shariat faqat qishloq joylarda qoʻllanilmaydi",
+      "Dunyoviylik faqat iqtisodiy atama emas"
     ]
   },
   {
     q: "Abdulkarim Angliyadagi konferensiyada Allohning mavjudligiga qaysi sohadagi dalillarni ham keltiradi?",
-    correct: "Fizika, biologiya va tabiatdagi instinkt hamda tartibdan",
+    correct: "Fizika, biologiya ",
     distractors: [
       "Faqat qadimiy tangalar va yozuvlardan",
       "Siyosiy tarix va diplomatiyadan",
@@ -672,14 +672,14 @@ const QUESTIONS = [
     distractors: [
       "Darhol eski doʻstdek quchoqlab oladi",
       "Birga Turkiyaga qaytishni soʻraydi",
-      "Umuman gaplashmay chiqib ketadi"
+      "Umuman gaplashmay chiqib ketadi va dunyoqarashlari boshqa ekanini aytadi"
     ]
   },
   {
     q: "Mariyaning tugʻilgan kuniga Abdulkarim qanday sovgʻa olib keladi?",
     correct: "Qurʼonning inglizcha maʼnolar tarjimasi",
     distractors: [
-      "Kumush marjon",
+      "Otasidan qolgan Qur'on kitob",
       "Qadimiy xarita",
       "Angliya adabiyoti antologiyasi"
     ]
@@ -697,18 +697,18 @@ const QUESTIONS = [
     q: "Abdulkarim masjiddagi suhbatda musulmonlarning oʻranish (avrat) shartlari haqida nimani taʼkidlaydi?",
     correct: "Qomat bilinmasligi, soch va kaft-toʻpiqdan boshqa aʼzolar toʻsilishi, lekin majburlash yoʻqligi",
     distractors: [
-      "Faqat bayram kunlari maxsus kiyim kiyilishi",
-      "Yuzni toʻliq yopish majburiyligi",
-      "Kiyim rangining faqat qora boʻlishi"
+      "Bayram kunlari qomat bilinmaydigan maxsus kiyim kiyilishini",
+      "Odam ko'p joylarda Yuzni toʻliq yopish majburiyligi",
+      "Kiyim rangining hech qachon qizil rang bo'lmasligini"
     ]
   },
   {
     q: "«Halol luqma» asarining markaziy gʻoyasi qaysi fikrda eng yaqqol ifodalanadi?",
     correct: "Zohiriy obroʻ va foydadan koʻra halol rizq, vijdon va Alloh rizosi ustundir",
     distractors: [
-      "Har qanday yoʻl bilan boylik toʻplash muvaffaqiyat kalitidir",
+      "Har qanday yoʻl bilan boylik toʻplash muvaffaqiyat kaliti emaligi",
       "Shahar hayoti qishloq mehnatidan har doim afzaldir",
-      "Ilm faqat dunyoviy martaba uchun oʻrganiladi"
+      "Ilm diniy va dunyoviy martaba uchun oʻrganiladi"
     ]
   }
 ];
